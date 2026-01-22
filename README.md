@@ -76,7 +76,7 @@ doodler/
 - [x] Core multiplayer game
 - [x] Drawing canvas with tools
 - [x] Ambient background music
-- [ ] 🌙 Light theme toggle
+- [x] 🌙 Light/Dark theme toggle
 - [ ] Public matchmaking
 - [ ] Player profiles & stats
 - [ ] Drawing gallery
