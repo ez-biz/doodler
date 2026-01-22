@@ -34,7 +34,7 @@ Follow this process when adding a new game or feature to the **Unlimited Games**
 1.  **Read the Request**: Understand the requirements fully.
 2.  **Plan**: Create or update an implementation plan if the feature is complex (e.g., a new game).
     *   For new games, plan the mechanics, controls, and visual style.
-3.  **Branch Name**: (If using git) Create a new branch with a descriptive name.
+3.  **Branch Name or Feature Implementation**: (If using git) Create a new branch with a descriptive name.
     *   Format: `feature/name-of-feature` or `game/name-of-game`
     *   Example: `game/pong`, `feature/dark-mode`
 

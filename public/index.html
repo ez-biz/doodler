@@ -121,11 +121,16 @@
             </div>
         </div>
 
-        <!-- Audio Toggle -->
-        <button id="audio-toggle"
-            class="fixed bottom-4 right-4 p-3 bg-dark-700 rounded-full hover:bg-dark-600 transition-all z-50">
-            <span id="audio-icon">🔊</span>
-        </button>
+        <!-- Controls (Audio & Theme) -->
+        <div class="fixed bottom-4 right-4 flex gap-2 z-50">
+            <button id="theme-toggle" class="p-3 bg-dark-700 rounded-full hover:bg-dark-600 transition-all"
+                title="Toggle theme">
+                <span id="theme-icon">🌙</span>
+            </button>
+            <button id="audio-toggle" class="p-3 bg-dark-700 rounded-full hover:bg-dark-600 transition-all">
+                <span id="audio-icon">🔊</span>
+            </button>
+        </div>
     </div>
 
     <!-- ==================== JOIN ROOM MODAL ==================== -->

@@ -1,23 +1,89 @@
 /* ==================== CUSTOM STYLES ==================== */
-/* Extends Tailwind with neon effects and glassmorphism */
+/* Extends Tailwind with theme support and glassmorphism */
+
+/* ==================== THEME VARIABLES ==================== */
+:root {
+    /* Dark theme (default) */
+    --bg-primary: #0a0a0f;
+    --bg-secondary: #12121a;
+    --bg-tertiary: #1a1a24;
+    --bg-card: rgba(26, 26, 36, 0.8);
+    --bg-input: #1a1a24;
+    --bg-button: #24242e;
+    --bg-button-hover: #2d2d3a;
+
+    --text-primary: #ffffff;
+    --text-secondary: #9ca3af;
+    --text-muted: #6b7280;
+
+    --border-color: rgba(255, 255, 255, 0.1);
+    --border-hover: rgba(255, 255, 255, 0.15);
+
+    --accent-primary: #8b5cf6;
+    --accent-secondary: #ec4899;
+    --accent-gradient: linear-gradient(135deg, #8b5cf6, #ec4899);
+
+    --shadow-color: rgba(0, 0, 0, 0.3);
+    --glow-color: rgba(139, 92, 246, 0.5);
+}
+
+/* Light theme */
+[data-theme="light"] {
+    --bg-primary: #f8fafc;
+    --bg-secondary: #f1f5f9;
+    --bg-tertiary: #e2e8f0;
+    --bg-card: rgba(255, 255, 255, 0.9);
+    --bg-input: #ffffff;
+    --bg-button: #e2e8f0;
+    --bg-button-hover: #cbd5e1;
+
+    --text-primary: #1e293b;
+    --text-secondary: #475569;
+    --text-muted: #94a3b8;
+
+    --border-color: rgba(0, 0, 0, 0.1);
+    --border-hover: rgba(0, 0, 0, 0.15);
+
+    --accent-primary: #7c3aed;
+    --accent-secondary: #db2777;
+    --accent-gradient: linear-gradient(135deg, #7c3aed, #db2777);
+
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    --glow-color: rgba(124, 58, 237, 0.3);
+}
+
+/* Apply theme colors */
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 0.3s, color 0.3s;
+}
 
 /* ==================== ANIMATIONS ==================== */
 @keyframes glow {
     from {
         text-shadow: 0 0 20px rgba(139, 92, 246, 0.5),
-                     0 0 40px rgba(139, 92, 246, 0.3),
-                     0 0 60px rgba(139, 92, 246, 0.1);
+            0 0 40px rgba(139, 92, 246, 0.3),
+            0 0 60px rgba(139, 92, 246, 0.1);
     }
+
     to {
         text-shadow: 0 0 30px rgba(236, 72, 153, 0.5),
-                     0 0 50px rgba(236, 72, 153, 0.3),
-                     0 0 70px rgba(236, 72, 153, 0.1);
+            0 0 50px rgba(236, 72, 153, 0.3),
+            0 0 70px rgba(236, 72, 153, 0.1);
     }
 }
 
 @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
 }
 
 @keyframes scale-in {
@@ -25,6 +91,7 @@
         opacity: 0;
         transform: scale(0.9);
     }
+
     to {
         opacity: 1;
         transform: scale(1);
@@ -36,6 +103,7 @@
         opacity: 0;
         transform: translateY(20px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -43,12 +111,15 @@
 }
 
 @keyframes pulse-glow {
-    0%, 100% {
+
+    0%,
+    100% {
         box-shadow: 0 0 5px rgba(139, 92, 246, 0.5);
     }
+
     50% {
         box-shadow: 0 0 20px rgba(139, 92, 246, 0.8),
-                    0 0 30px rgba(139, 92, 246, 0.4);
+            0 0 30px rgba(139, 92, 246, 0.4);
     }
 }
 
@@ -57,6 +128,7 @@
         opacity: 1;
         transform: translateY(0) scale(1);
     }
+
     to {
         opacity: 0;
         transform: translateY(-100px) scale(1.5);
@@ -64,8 +136,15 @@
 }
 
 @keyframes confetti {
-    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
-    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
 }
 
 .animate-scale-in {
@@ -82,14 +161,103 @@
 
 /* ==================== GLASSMORPHISM ==================== */
 .glass-card {
-    background: rgba(26, 26, 36, 0.8);
+    background: var(--bg-card);
     backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 8px 32px var(--shadow-color);
 }
 
 .glass-card:hover {
-    border-color: rgba(255, 255, 255, 0.15);
+    border-color: var(--border-hover);
+}
+
+/* ==================== INPUTS ==================== */
+input:focus {
+    box-shadow: 0 0 0 3px var(--glow-color);
+}
+
+.code-input {
+    width: 3rem;
+    height: 3.5rem;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    font-family: monospace;
+    text-transform: uppercase;
+    background: var(--bg-input);
+    border: 2px solid var(--border-color);
+    border-radius: 0.75rem;
+    color: var(--text-primary);
+    transition: all 0.2s;
+}
+
+.code-input:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px var(--glow-color);
+}
+
+/* ==================== BUTTONS ==================== */
+.setting-btn {
+    padding: 0.5rem 1rem;
+    background: var(--bg-button);
+    border-radius: 0.5rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    transition: all 0.2s;
+}
+
+.setting-btn:hover {
+    background: var(--bg-button-hover);
+}
+
+.setting-btn.active {
+    background: var(--accent-gradient);
+    color: white;
+}
+
+.setting-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.tool-btn {
+    width: 2.5rem;
+    height: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-button);
+    border-radius: 0.5rem;
+    font-size: 1.25rem;
+    transition: all 0.2s;
+}
+
+.tool-btn:hover {
+    background: var(--bg-button-hover);
+    transform: scale(1.05);
+}
+
+.tool-btn.active {
+    background: var(--accent-primary);
+    box-shadow: 0 0 10px var(--glow-color);
+}
+
+.reaction-btn {
+    padding: 0.5rem 1rem;
+    background: var(--bg-button);
+    border-radius: 9999px;
+    font-size: 1.5rem;
+    transition: all 0.2s;
+}
+
+.reaction-btn:hover {
+    background: var(--bg-button-hover);
+    transform: scale(1.1);
+}
+
+.reaction-btn:active {
+    transform: scale(0.95);
 }
 
 /* ==================== INPUTS ==================== */
@@ -205,9 +373,40 @@ input:focus {
     align-items: center;
     gap: 0.75rem;
     padding: 0.75rem;
-    background: rgba(36, 36, 46, 0.5);
+    background: var(--bg-button);
     border-radius: 0.75rem;
     transition: all 0.2s;
+}
+
+.player-card.is-drawing {
+    background: rgba(139, 92, 246, 0.2);
+    border-left: 3px solid var(--accent-primary);
+}
+
+.player-card.has-guessed {
+    background: rgba(34, 197, 94, 0.2);
+}
+
+.player-card .avatar {
+    font-size: 1.5rem;
+}
+
+.player-card .name {
+    flex: 1;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--text-primary);
+}
+
+.player-card .score {
+    font-weight: 600;
+    color: #fbbf24;
+}
+
+.player-card .crown {
+    font-size: 0.875rem;
 }
 
 .player-card.is-drawing {
@@ -243,7 +442,7 @@ input:focus {
 /* ==================== CHAT ==================== */
 #chat-messages {
     scrollbar-width: thin;
-    scrollbar-color: #8b5cf6 #1a1a24;
+    scrollbar-color: var(--accent-primary) var(--bg-tertiary);
 }
 
 #chat-messages::-webkit-scrollbar {
@@ -251,24 +450,24 @@ input:focus {
 }
 
 #chat-messages::-webkit-scrollbar-track {
-    background: #1a1a24;
+    background: var(--bg-tertiary);
 }
 
 #chat-messages::-webkit-scrollbar-thumb {
-    background: #8b5cf6;
+    background: var(--accent-primary);
     border-radius: 3px;
 }
 
 .chat-message {
     padding: 0.5rem 0.75rem;
-    background: rgba(36, 36, 46, 0.5);
+    background: var(--bg-button);
     border-radius: 0.5rem;
     font-size: 0.875rem;
 }
 
 .chat-message.system {
     background: transparent;
-    color: #9ca3af;
+    color: var(--text-secondary);
     font-style: italic;
 }
 
@@ -364,19 +563,19 @@ input:focus {
     .glass-card {
         backdrop-filter: blur(8px);
     }
-    
+
     .code-input {
         width: 2.5rem;
         height: 3rem;
         font-size: 1.25rem;
     }
-    
+
     .tool-btn {
         width: 2rem;
         height: 2rem;
         font-size: 1rem;
     }
-    
+
     .color-btn {
         width: 1.5rem;
         height: 1.5rem;

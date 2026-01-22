@@ -224,6 +224,14 @@ class UIManager {
             document.getElementById('audio-icon').textContent = muted ? '🔇' : '🔊';
         });
 
+        // Theme toggle
+        document.getElementById('theme-toggle')?.addEventListener('click', () => {
+            this.toggleTheme();
+        });
+
+        // Load saved theme on init
+        this.loadSavedTheme();
+
         // Leave game
         document.getElementById('leave-game-btn')?.addEventListener('click', () => {
             window.socketHandler.leaveRoom();
@@ -640,6 +648,44 @@ class UIManager {
         const totalEl = document.getElementById('total-rounds');
         if (currentEl) currentEl.textContent = current;
         if (totalEl) totalEl.textContent = total;
+    }
+
+    /**
+     * Toggle between light and dark theme
+     */
+    toggleTheme() {
+        const html = document.documentElement;
+        const currentTheme = html.getAttribute('data-theme');
+        const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+
+        html.setAttribute('data-theme', newTheme);
+        localStorage.setItem('doodler-theme', newTheme);
+
+        // Update icon
+        const icon = document.getElementById('theme-icon');
+        if (icon) {
+            icon.textContent = newTheme === 'light' ? '☀️' : '🌙';
+        }
+
+        // Update body classes for Tailwind
+        document.body.classList.toggle('bg-dark-900', newTheme === 'dark');
+        document.body.classList.toggle('text-white', newTheme === 'dark');
+
+        window.audioManager.playSFX('click');
+    }
+
+    /**
+     * Load saved theme from localStorage
+     */
+    loadSavedTheme() {
+        const savedTheme = localStorage.getItem('doodler-theme') || 'dark';
+
+        if (savedTheme === 'light') {
+            document.documentElement.setAttribute('data-theme', 'light');
+            const icon = document.getElementById('theme-icon');
+            if (icon) icon.textContent = '☀️';
+            document.body.classList.remove('bg-dark-900', 'text-white');
+        }
     }
 }
 
