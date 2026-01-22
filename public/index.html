@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Doodler - Free multiplayer drawing and guessing game. Draw, guess, and win with friends!">
+    <meta name="keywords" content="drawing game, multiplayer, skribbl, pictionary, online game, doodler">
+    <meta name="author" content="Doodler">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Doodler - Multiplayer Drawing Game">
+    <meta property="og:description" content="Draw, guess, and win with friends in this real-time multiplayer game!">
+    <meta property="og:type" content="website">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Doodler - Multiplayer Drawing Game">
+    <meta name="twitter:description" content="Draw, guess, and win with friends!">
+
+    <title>Doodler - Multiplayer Drawing Game</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        neon: {
+                            pink: '#ff00ff',
+                            cyan: '#00ffff',
+                            purple: '#8b5cf6',
+                            blue: '#3b82f6',
+                            green: '#22c55e'
+                        },
+                        dark: {
+                            900: '#0a0a0f',
+                            800: '#12121a',
+                            700: '#1a1a24',
+                            600: '#24242e'
+                        }
+                    },
+                    animation: {
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'float': 'float 3s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s ease-in-out infinite'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Anime.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+
+    <!-- Howler.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.3/howler.min.js"></script>
+
+    <!-- Socket.io -->
+    <script src="/socket.io/socket.io.js"></script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-dark-900 text-white font-['Outfit'] min-h-screen overflow-x-hidden">
+
+    <!-- ==================== LANDING PAGE ==================== -->
+    <div id="landing-page" class="min-h-screen flex flex-col items-center justify-center p-4 relative">
+        <!-- Animated Background -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="particles" id="particles"></div>
+        </div>
+
+        <!-- Logo -->
+        <div class="relative z-10 text-center mb-8">
+            <h1
+                class="text-6xl md:text-8xl font-extrabold bg-gradient-to-r from-neon-pink via-neon-purple to-neon-cyan bg-clip-text text-transparent animate-glow">
+                DOODLER
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-400 mt-2">Draw. Guess. Win!</p>
+        </div>
+
+        <!-- Main Card -->
+        <div class="relative z-10 w-full max-w-md">
+            <div class="glass-card p-8 rounded-2xl">
+                <!-- Nickname Input -->
+                <div class="mb-6">
+                    <label class="block text-sm text-gray-400 mb-2">Your Nickname</label>
+                    <input type="text" id="nickname-input" placeholder="Enter nickname..." maxlength="15"
+                        class="w-full px-4 py-3 bg-dark-700 border border-dark-600 rounded-xl focus:border-neon-purple focus:outline-none focus:ring-2 focus:ring-neon-purple/30 transition-all text-lg">
+                </div>
+
+                <!-- Avatar Selection -->
+                <div class="mb-6">
+                    <label class="block text-sm text-gray-400 mb-2">Choose Avatar</label>
+                    <div class="grid grid-cols-8 gap-2" id="avatar-grid">
+                        <!-- Avatars will be populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="space-y-3">
+                    <button id="create-room-btn"
+                        class="w-full py-4 bg-gradient-to-r from-neon-purple to-neon-pink rounded-xl font-semibold text-lg hover:shadow-lg hover:shadow-neon-purple/30 transition-all transform hover:scale-[1.02] active:scale-[0.98]">
+                        🎨 Create Room
+                    </button>
+                    <button id="join-room-btn"
+                        class="w-full py-4 bg-dark-700 border border-dark-600 rounded-xl font-semibold text-lg hover:border-neon-cyan hover:shadow-lg hover:shadow-neon-cyan/20 transition-all">
+                        🚪 Join Room
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Audio Toggle -->
+        <button id="audio-toggle"
+            class="fixed bottom-4 right-4 p-3 bg-dark-700 rounded-full hover:bg-dark-600 transition-all z-50">
+            <span id="audio-icon">🔊</span>
+        </button>
+    </div>
+
+    <!-- ==================== JOIN ROOM MODAL ==================== -->
+    <div id="join-modal"
+        class="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50 hidden">
+        <div class="glass-card p-8 rounded-2xl w-full max-w-sm mx-4 animate-scale-in">
+            <h2 class="text-2xl font-bold text-center mb-6">Join Room</h2>
+
+            <div class="flex gap-2 mb-6" id="code-inputs">
+                <input type="text" maxlength="1" class="code-input" data-index="0">
+                <input type="text" maxlength="1" class="code-input" data-index="1">
+                <input type="text" maxlength="1" class="code-input" data-index="2">
+                <input type="text" maxlength="1" class="code-input" data-index="3">
+                <input type="text" maxlength="1" class="code-input" data-index="4">
+                <input type="text" maxlength="1" class="code-input" data-index="5">
+            </div>
+
+            <div class="flex gap-3">
+                <button id="join-confirm-btn"
+                    class="flex-1 py-3 bg-gradient-to-r from-neon-cyan to-neon-blue rounded-xl font-semibold hover:shadow-lg transition-all">
+                    Join
+                </button>
+                <button id="join-cancel-btn"
+                    class="flex-1 py-3 bg-dark-600 rounded-xl font-semibold hover:bg-dark-700 transition-all">
+                    Cancel
+                </button>
+            </div>
+
+            <button id="join-spectator-btn"
+                class="w-full mt-3 py-2 text-gray-400 text-sm hover:text-white transition-all">
+                👀 Join as Spectator
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== LOBBY PAGE ==================== -->
+    <div id="lobby-page" class="min-h-screen p-4 hidden">
+        <div class="max-w-4xl mx-auto">
+            <!-- Room Header -->
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 mb-8">
+                <div>
+                    <h1 class="text-3xl font-bold">Game Lobby</h1>
+                    <div class="flex items-center gap-2 mt-2">
+                        <span class="text-gray-400">Room Code:</span>
+                        <span id="room-code-display" class="text-2xl font-mono font-bold text-neon-cyan"></span>
+                        <button id="copy-code-btn" class="p-2 hover:bg-dark-700 rounded-lg transition-all"
+                            title="Copy code">
+                            📋
+                        </button>
+                    </div>
+                </div>
+                <button id="leave-lobby-btn"
+                    class="px-4 py-2 bg-red-500/20 text-red-400 rounded-lg hover:bg-red-500/30 transition-all">
+                    Leave Room
+                </button>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Players List -->
+                <div class="glass-card p-6 rounded-xl">
+                    <h2 class="text-xl font-semibold mb-4">Players <span id="player-count" class="text-gray-400"></span>
+                    </h2>
+                    <div id="lobby-players" class="space-y-2">
+                        <!-- Players will be added here -->
+                    </div>
+                </div>
+
+                <!-- Settings (Host Only) -->
+                <div class="glass-card p-6 rounded-xl">
+                    <h2 class="text-xl font-semibold mb-4">⚙️ Game Settings</h2>
+                    <div id="settings-panel" class="space-y-4">
+                        <!-- Rounds -->
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-2">Rounds</label>
+                            <div class="flex gap-2" id="rounds-options">
+                                <button data-value="2" class="setting-btn">2</button>
+                                <button data-value="3" class="setting-btn active">3</button>
+                                <button data-value="4" class="setting-btn">4</button>
+                                <button data-value="5" class="setting-btn">5</button>
+                            </div>
+                        </div>
+
+                        <!-- Draw Time -->
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-2">Draw Time</label>
+                            <div class="flex gap-2" id="drawtime-options">
+                                <button data-value="30" class="setting-btn">30s</button>
+                                <button data-value="60" class="setting-btn">60s</button>
+                                <button data-value="80" class="setting-btn active">80s</button>
+                                <button data-value="120" class="setting-btn">120s</button>
+                            </div>
+                        </div>
+
+                        <!-- Hints -->
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-2">Hints</label>
+                            <div class="flex gap-2" id="hints-options">
+                                <button data-value="true" class="setting-btn active">On</button>
+                                <button data-value="false" class="setting-btn">Off</button>
+                            </div>
+                        </div>
+
+                        <!-- Word Difficulty -->
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-2">Difficulty</label>
+                            <div class="flex gap-2" id="difficulty-options">
+                                <button data-value="easy" class="setting-btn">Easy</button>
+                                <button data-value="mixed" class="setting-btn active">Mixed</button>
+                                <button data-value="hard" class="setting-btn">Hard</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Start Button -->
+                    <button id="start-game-btn"
+                        class="w-full mt-6 py-4 bg-gradient-to-r from-neon-green to-neon-cyan rounded-xl font-bold text-lg hover:shadow-lg hover:shadow-neon-green/30 transition-all hidden">
+                        🎮 Start Game
+                    </button>
+                    <p id="waiting-host-text" class="text-center text-gray-400 mt-6">Waiting for host to start...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== GAME PAGE ==================== -->
+    <div id="game-page" class="min-h-screen p-2 md:p-4 hidden">
+        <div class="h-[calc(100vh-1rem)] md:h-[calc(100vh-2rem)] flex flex-col">
+            <!-- Game Header -->
+            <div class="flex justify-between items-center mb-2 px-2">
+                <div class="flex items-center gap-4">
+                    <span class="text-gray-400">Round <span id="current-round">1</span>/<span
+                            id="total-rounds">3</span></span>
+                    <div id="word-display" class="text-xl md:text-2xl font-mono tracking-widest"></div>
+                </div>
+                <div id="timer-container" class="flex items-center gap-2">
+                    <div class="w-12 h-12 relative">
+                        <svg class="w-12 h-12 transform -rotate-90">
+                            <circle cx="24" cy="24" r="20" fill="none" stroke="#1a1a24" stroke-width="4" />
+                            <circle id="timer-circle" cx="24" cy="24" r="20" fill="none" stroke="#8b5cf6"
+                                stroke-width="4" stroke-dasharray="125.6" stroke-dashoffset="0" />
+                        </svg>
+                        <span id="timer-text"
+                            class="absolute inset-0 flex items-center justify-center font-bold">80</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Game Area -->
+            <div class="flex-1 flex flex-col md:flex-row gap-2 min-h-0">
+                <!-- Players Sidebar -->
+                <div class="hidden md:block w-48 glass-card rounded-xl p-3 overflow-y-auto">
+                    <div id="game-players" class="space-y-2">
+                        <!-- Players will be rendered here -->
+                    </div>
+                </div>
+
+                <!-- Canvas Area -->
+                <div class="flex-1 flex flex-col min-h-0">
+                    <div id="canvas-container" class="flex-1 glass-card rounded-xl overflow-hidden relative min-h-0">
+                        <canvas id="drawing-canvas" class="w-full h-full bg-white cursor-crosshair"></canvas>
+
+                        <!-- Word Selection Overlay -->
+                        <div id="word-selection-overlay"
+                            class="absolute inset-0 bg-dark-900/95 flex items-center justify-center hidden">
+                            <div class="text-center p-6">
+                                <h2 class="text-2xl font-bold mb-4">Choose a Word</h2>
+                                <div id="word-choices" class="space-y-3">
+                                    <!-- Word buttons -->
+                                </div>
+                                <p class="text-gray-400 mt-4 text-sm">Auto-selecting in <span id="word-timer">15</span>s
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Toolbar (Drawer Only) -->
+                    <div id="toolbar" class="mt-2 glass-card rounded-xl p-3 hidden">
+                        <div class="flex flex-wrap items-center gap-3">
+                            <!-- Tools -->
+                            <div class="flex gap-1">
+                                <button class="tool-btn active" data-tool="brush" title="Brush">✏️</button>
+                                <button class="tool-btn" data-tool="eraser" title="Eraser">🧹</button>
+                                <button class="tool-btn" data-tool="fill" title="Fill">🪣</button>
+                            </div>
+
+                            <div class="w-px h-8 bg-dark-600"></div>
+
+                            <!-- Colors -->
+                            <div id="color-palette" class="flex flex-wrap gap-1">
+                                <!-- Colors will be added by JS -->
+                            </div>
+
+                            <div class="w-px h-8 bg-dark-600"></div>
+
+                            <!-- Brush Size -->
+                            <div class="flex items-center gap-2">
+                                <input type="range" id="brush-size" min="2" max="50" value="8" class="w-20">
+                                <span id="brush-size-preview" class="w-4 h-4 rounded-full bg-white"></span>
+                            </div>
+
+                            <div class="w-px h-8 bg-dark-600"></div>
+
+                            <!-- Actions -->
+                            <div class="flex gap-1">
+                                <button id="undo-btn" class="tool-btn" title="Undo">↩️</button>
+                                <button id="clear-btn" class="tool-btn" title="Clear">🗑️</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Emoji Reactions (Guesser) -->
+                    <div id="reactions-bar" class="mt-2 flex justify-center gap-2 hidden">
+                        <button class="reaction-btn" data-emoji="👏">👏</button>
+                        <button class="reaction-btn" data-emoji="😂">😂</button>
+                        <button class="reaction-btn" data-emoji="🔥">🔥</button>
+                        <button class="reaction-btn" data-emoji="❤️">❤️</button>
+                        <button class="reaction-btn" data-emoji="😮">😮</button>
+                    </div>
+                </div>
+
+                <!-- Chat Area -->
+                <div class="w-full md:w-72 flex flex-col glass-card rounded-xl min-h-0 max-h-48 md:max-h-none">
+                    <div id="chat-messages" class="flex-1 p-3 overflow-y-auto space-y-2 min-h-0">
+                        <!-- Messages -->
+                    </div>
+                    <div class="p-2 border-t border-dark-600">
+                        <input type="text" id="chat-input" placeholder="Type your guess..."
+                            class="w-full px-3 py-2 bg-dark-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-neon-purple/50"
+                            maxlength="100">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ROUND END OVERLAY ==================== -->
+    <div id="round-end-overlay" class="fixed inset-0 bg-dark-900/95 flex items-center justify-center z-50 hidden">
+        <div class="text-center p-8 max-w-lg w-full mx-4">
+            <h2 class="text-3xl font-bold mb-2">Round Complete!</h2>
+            <p class="text-xl mb-6">The word was: <span id="reveal-word" class="text-neon-cyan font-bold"></span></p>
+
+            <div id="round-scores" class="glass-card rounded-xl p-4 mb-6">
+                <!-- Scores -->
+            </div>
+
+            <p class="text-gray-400">Next round in <span id="next-round-timer">5</span>s</p>
+        </div>
+    </div>
+
+    <!-- ==================== GAME OVER OVERLAY ==================== -->
+    <div id="game-over-overlay" class="fixed inset-0 bg-dark-900/95 flex items-center justify-center z-50 hidden">
+        <div class="text-center p-8 max-w-lg w-full mx-4">
+            <h2
+                class="text-4xl font-bold mb-8 bg-gradient-to-r from-neon-pink via-neon-purple to-neon-cyan bg-clip-text text-transparent">
+                🎉 Game Over! 🎉
+            </h2>
+
+            <!-- Podium -->
+            <div id="podium" class="flex justify-center items-end gap-4 mb-8 h-48">
+                <!-- Podium positions -->
+            </div>
+
+            <!-- Full Rankings -->
+            <div id="final-rankings" class="glass-card rounded-xl p-4 mb-6 text-left">
+                <!-- Rankings -->
+            </div>
+
+            <div class="flex gap-4 justify-center">
+                <button id="play-again-btn"
+                    class="px-8 py-3 bg-gradient-to-r from-neon-purple to-neon-pink rounded-xl font-semibold hover:shadow-lg transition-all hidden">
+                    🔄 Play Again
+                </button>
+                <button id="leave-game-btn"
+                    class="px-8 py-3 bg-dark-600 rounded-xl font-semibold hover:bg-dark-700 transition-all">
+                    🚪 Leave
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== FLOATING REACTIONS ==================== -->
+    <div id="floating-reactions" class="fixed inset-0 pointer-events-none z-40 overflow-hidden"></div>
+
+    <!-- Scripts -->
+    <script src="/js/audio.js"></script>
+    <script src="/js/animations.js"></script>
+    <script src="/js/canvas.js"></script>
+    <script src="/js/socket-handler.js"></script>
+    <script src="/js/ui.js"></script>
+    <script src="/js/chat.js"></script>
+    <script src="/js/game-state.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
