@@ -653,6 +653,9 @@ class UIManager {
     /**
      * Toggle between light and dark theme
      */
+    /**
+     * Toggle between light and dark theme
+     */
     toggleTheme() {
         const html = document.documentElement;
         const currentTheme = html.getAttribute('data-theme');
@@ -667,10 +670,6 @@ class UIManager {
             icon.textContent = newTheme === 'light' ? '☀️' : '🌙';
         }
 
-        // Update body classes for Tailwind
-        document.body.classList.toggle('bg-dark-900', newTheme === 'dark');
-        document.body.classList.toggle('text-white', newTheme === 'dark');
-
         window.audioManager.playSFX('click');
     }
 
@@ -684,7 +683,6 @@ class UIManager {
             document.documentElement.setAttribute('data-theme', 'light');
             const icon = document.getElementById('theme-icon');
             if (icon) icon.textContent = '☀️';
-            document.body.classList.remove('bg-dark-900', 'text-white');
         }
     }
 }

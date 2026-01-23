@@ -1,62 +1,58 @@
-/* ==================== CUSTOM STYLES ==================== */
-/* Extends Tailwind with theme support and glassmorphism */
-
-/* ==================== THEME VARIABLES ==================== */
+/* ==================== POP ART THEME VARIABLES ==================== */
 :root {
-    /* Dark theme (default) */
-    --bg-primary: #0a0a0f;
-    --bg-secondary: #12121a;
-    --bg-tertiary: #1a1a24;
-    --bg-card: rgba(26, 26, 36, 0.8);
-    --bg-input: #1a1a24;
-    --bg-button: #24242e;
-    --bg-button-hover: #2d2d3a;
+    /* Fonts */
+    --font-main: 'Rubik', sans-serif;
 
+    /* Light Theme (Pop Art / Neo-Brutalism) */
+    --bg-primary: #f8f6f0;
+    /* Warm paper */
+    --bg-card: #ffffff;
+    --text-primary: #0f0f13;
+    --text-secondary: #475569;
+
+    /* Pop Colors */
+    --color-purple: #8b5cf6;
+    --color-yellow: #ffc700;
+    --color-red: #ff4757;
+    --color-blue: #3b82f6;
+    --color-green: #22c55e;
+
+    /* Brutalism Elements */
+    --border-width: 3px;
+    --border-color: #000000;
+    --shadow-hard: 4px 4px 0 #000000;
+    --radius-l: 1rem;
+    --radius-m: 0.75rem;
+    --radius-full: 9999px;
+
+    /* Legacy mapping for compatibility */
+    --accent-primary: var(--color-purple);
+    --accent-secondary: var(--color-red);
+    --bg-button: #ffffff;
+    --bg-button-hover: #f1f5f9;
+    --bg-input: #ffffff;
+}
+
+/* Dark Theme (Deep Space Pop) */
+[data-theme="dark"] {
+    --bg-primary: #0f0f13;
+    --bg-card: #1e1e24;
     --text-primary: #ffffff;
     --text-secondary: #9ca3af;
-    --text-muted: #6b7280;
 
-    --border-color: rgba(255, 255, 255, 0.1);
-    --border-hover: rgba(255, 255, 255, 0.15);
+    --border-color: #ffffff;
+    --shadow-hard: 4px 4px 0 #ffffff;
 
-    --accent-primary: #8b5cf6;
-    --accent-secondary: #ec4899;
-    --accent-gradient: linear-gradient(135deg, #8b5cf6, #ec4899);
-
-    --shadow-color: rgba(0, 0, 0, 0.3);
-    --glow-color: rgba(139, 92, 246, 0.5);
+    --bg-button: #24242e;
+    --bg-button-hover: #2d2d3a;
+    --bg-input: #1a1a24;
 }
 
-/* Light theme */
-[data-theme="light"] {
-    --bg-primary: #f8fafc;
-    --bg-secondary: #f1f5f9;
-    --bg-tertiary: #e2e8f0;
-    --bg-card: rgba(255, 255, 255, 0.9);
-    --bg-input: #ffffff;
-    --bg-button: #e2e8f0;
-    --bg-button-hover: #cbd5e1;
-
-    --text-primary: #1e293b;
-    --text-secondary: #475569;
-    --text-muted: #94a3b8;
-
-    --border-color: rgba(0, 0, 0, 0.1);
-    --border-hover: rgba(0, 0, 0, 0.15);
-
-    --accent-primary: #7c3aed;
-    --accent-secondary: #db2777;
-    --accent-gradient: linear-gradient(135deg, #7c3aed, #db2777);
-
-    --shadow-color: rgba(0, 0, 0, 0.1);
-    --glow-color: rgba(124, 58, 237, 0.3);
-}
-
-/* Apply theme colors */
+/* Base Styles */
 body {
     background-color: var(--bg-primary);
     color: var(--text-primary);
-    transition: background-color 0.3s, color 0.3s;
+    font-family: var(--font-main);
 }
 
 /* ==================== ANIMATIONS ==================== */
@@ -159,34 +155,38 @@ body {
     animation: glow 2s ease-in-out infinite alternate;
 }
 
-/* ==================== GLASSMORPHISM ==================== */
+/* ==================== POP ART CARDS ==================== */
 .glass-card {
     background: var(--bg-card);
-    backdrop-filter: blur(12px);
-    border: 1px solid var(--border-color);
-    box-shadow: 0 8px 32px var(--shadow-color);
+    border: var(--border-width) solid var(--border-color);
+    border-radius: var(--radius-l);
+    box-shadow: var(--shadow-hard);
+    color: var(--text-primary);
 }
 
 .glass-card:hover {
-    border-color: var(--border-hover);
+    /* Static cards don't move */
 }
 
 /* ==================== INPUTS ==================== */
 input:focus {
-    box-shadow: 0 0 0 3px var(--glow-color);
+    outline: none;
 }
 
 .theme-input {
     background: var(--bg-input);
-    border: 1px solid var(--border-color);
+    border: var(--border-width) solid var(--border-color);
+    border-radius: var(--radius-m);
+    box-shadow: 2px 2px 0 var(--border-color);
     color: var(--text-primary);
-    transition: all 0.2s;
+    font-weight: 500;
+    transition: all 0.1s;
 }
 
 .theme-input:focus {
-    outline: none;
-    border-color: var(--accent-primary);
-    box-shadow: 0 0 0 3px var(--glow-color);
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 var(--border-color);
+    border-color: var(--color-purple);
 }
 
 .code-input {
@@ -194,98 +194,124 @@ input:focus {
     height: 3.5rem;
     text-align: center;
     font-size: 1.5rem;
-    font-weight: bold;
-    font-family: monospace;
+    font-weight: 900;
+    font-family: var(--font-main);
     text-transform: uppercase;
     background: var(--bg-input);
-    border: 2px solid var(--border-color);
-    border-radius: 0.75rem;
+    border: var(--border-width) solid var(--border-color);
+    border-radius: var(--radius-m);
+    box-shadow: 3px 3px 0 var(--border-color);
     color: var(--text-primary);
-    transition: all 0.2s;
+    transition: all 0.1s;
 }
 
 .code-input:focus {
     outline: none;
-    border-color: var(--accent-primary);
-    box-shadow: 0 0 0 3px var(--glow-color);
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--border-color);
+    border-color: var(--color-purple);
 }
 
 /* ==================== BUTTONS ==================== */
 .theme-btn-secondary {
     background: var(--bg-button);
-    border: 1px solid var(--border-color);
+    border: var(--border-width) solid var(--border-color);
+    border-radius: var(--radius-m);
+    box-shadow: 3px 3px 0 var(--border-color);
     color: var(--text-primary);
-    transition: all 0.2s;
+    font-weight: 700;
+    transition: all 0.1s;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
 .theme-btn-secondary:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 var(--border-color);
     background: var(--bg-button-hover);
-    border-color: var(--accent-secondary);
+}
+
+.theme-btn-secondary:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--border-color);
 }
 
 .setting-btn {
     padding: 0.5rem 1rem;
     background: var(--bg-button);
-    border: 1px solid var(--border-color);
-    border-radius: 0.5rem;
-    font-weight: 500;
+    border: var(--border-width) solid var(--border-color);
+    border-radius: var(--radius-m);
+    box-shadow: 2px 2px 0 var(--border-color);
+    font-weight: 700;
     color: var(--text-primary);
-    transition: all 0.2s;
+    transition: all 0.1s;
 }
 
 .setting-btn:hover {
-    background: var(--bg-button-hover);
-    border-color: var(--accent-primary);
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0 var(--border-color);
+    border-color: var(--border-color);
 }
 
 .setting-btn.active {
-    background: var(--accent-gradient);
+    background: var(--color-purple);
     color: white;
-    border-color: transparent;
+    border-color: var(--border-color);
+    box-shadow: inset 2px 2px 0 rgba(0, 0, 0, 0.2), 2px 2px 0 var(--border-color);
+    transform: translate(1px, 1px);
 }
 
 .setting-btn:disabled {
     opacity: 0.5;
     cursor: not-allowed;
+    box-shadow: none;
 }
 
 .tool-btn {
-    width: 2.5rem;
-    height: 2.5rem;
+    width: 2.75rem;
+    height: 2.75rem;
     display: flex;
     align-items: center;
     justify-content: center;
     background: var(--bg-button);
-    border-radius: 0.5rem;
+    border: var(--border-width) solid var(--border-color);
+    border-radius: var(--radius-m);
+    box-shadow: 2px 2px 0 var(--border-color);
     font-size: 1.25rem;
-    transition: all 0.2s;
+    transition: all 0.1s;
 }
 
 .tool-btn:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0 var(--border-color);
     background: var(--bg-button-hover);
-    transform: scale(1.05);
 }
 
 .tool-btn.active {
-    background: var(--accent-primary);
-    box-shadow: 0 0 10px var(--glow-color);
+    background: var(--color-yellow);
+    box-shadow: inset 2px 2px 0 rgba(0, 0, 0, 0.2), 2px 2px 0 var(--border-color);
+    transform: translate(1px, 1px);
 }
 
 .reaction-btn {
-    padding: 0.5rem 1rem;
+    padding: 0.5rem 0.75rem;
     background: var(--bg-button);
+    border: var(--border-width) solid var(--border-color);
+    box-shadow: 2px 2px 0 var(--border-color);
     border-radius: 9999px;
     font-size: 1.5rem;
-    transition: all 0.2s;
+    transition: all 0.1s;
 }
 
 .reaction-btn:hover {
     background: var(--bg-button-hover);
-    transform: scale(1.1);
+    transform: scale(1.1) rotate(-5deg);
+    box-shadow: 3px 3px 0 var(--border-color);
 }
 
 .reaction-btn:active {
     transform: scale(0.95);
+    box-shadow: 1px 1px 0 var(--border-color);
 }
 
 
