@@ -7,9 +7,47 @@ class AnimationManager {
     }
 
     /**
+     * Animate and dismiss loading screen
+     */
+    dismissLoadingScreen() {
+        const loadingScreen = document.getElementById('loading-screen');
+        if (!loadingScreen) return;
+
+        // Animate dots bouncing
+        anime({
+            targets: '.loading-dot',
+            translateY: [-15, 0],
+            duration: 400,
+            delay: anime.stagger(100),
+            loop: 2,
+            direction: 'alternate',
+            easing: 'easeInOutQuad'
+        });
+
+        // Animate logo letters
+        anime({
+            targets: '#loading-logo',
+            scale: [1, 1.05, 1],
+            duration: 600,
+            easing: 'easeInOutQuad'
+        });
+
+        // Fade out after a short delay
+        setTimeout(() => {
+            loadingScreen.classList.add('fade-out');
+            setTimeout(() => {
+                loadingScreen.style.display = 'none';
+            }, 500);
+        }, 1500);
+    }
+
+    /**
      * Initialize landing page animations
      */
     initLandingAnimations() {
+        // Dismiss loading screen first
+        this.dismissLoadingScreen();
+
         // Animate logo
         anime({
             targets: '#landing-page h1',

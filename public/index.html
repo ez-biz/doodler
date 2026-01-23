@@ -72,6 +72,19 @@
 
 <body class="bg-primary font-['Rubik'] min-h-screen overflow-x-hidden transition-colors duration-300">
 
+    <!-- ==================== DOODLE BACKGROUND ==================== -->
+    <div class="doodle-bg"></div>
+
+    <!-- ==================== LOADING SCREEN ==================== -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-logo" id="loading-logo">DOODLER</div>
+        <div class="loading-spinner">
+            <div class="loading-dot"></div>
+            <div class="loading-dot"></div>
+            <div class="loading-dot"></div>
+        </div>
+    </div>
+
     <!-- ==================== LANDING PAGE ==================== -->
     <div id="landing-page" class="min-h-screen flex flex-col items-center justify-center p-4 relative">
         <!-- Animated Background -->
@@ -166,7 +179,16 @@
     </div>
 
     <!-- ==================== LOBBY PAGE ==================== -->
-    <div id="lobby-page" class="min-h-screen p-4 hidden">
+    <div id="lobby-page" class="min-h-screen pt-16 p-4 hidden">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="app-header-logo">🎨 DOODLER</div>
+            <div class="app-header-info">
+                <span class="text-theme-secondary">Room:</span>
+                <span id="header-room-code" class="text-neon-cyan font-mono"></span>
+            </div>
+        </header>
+
         <div class="max-w-4xl mx-auto">
             <div class="flex flex-col md:flex-row justify-between items-center gap-4 mb-8">
                 <div>
@@ -256,15 +278,20 @@
     </div>
 
     <!-- ==================== GAME PAGE ==================== -->
-    <div id="game-page" class="min-h-screen p-2 md:p-4 hidden">
-        <div class="h-[calc(100vh-1rem)] md:h-[calc(100vh-2rem)] flex flex-col">
-            <!-- Game Header -->
-            <div class="flex justify-between items-center mb-2 px-2">
-                <div class="flex items-center gap-4">
-                    <span class="text-theme-secondary">Round <span id="current-round">1</span>/<span
-                            id="total-rounds">3</span></span>
-                    <div id="word-display" class="text-xl md:text-2xl font-mono tracking-widest"></div>
-                </div>
+    <div id="game-page" class="min-h-screen pt-14 p-2 md:p-4 hidden">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="app-header-logo">🎨 DOODLER</div>
+            <div class="app-header-info">
+                <span class="text-theme-secondary">Round <span id="current-round">1</span>/<span
+                        id="total-rounds">3</span></span>
+                <div id="word-display" class="text-xl font-mono tracking-widest"></div>
+            </div>
+        </header>
+
+        <div class="h-[calc(100vh-4.5rem)] md:h-[calc(100vh-5rem)] flex flex-col">
+            <!-- Timer -->
+            <div class="flex justify-end items-center mb-2 px-2">
                 <div id="timer-container" class="flex items-center gap-2">
                     <div class="w-12 h-12 relative">
                         <svg class="w-12 h-12 transform -rotate-90">
