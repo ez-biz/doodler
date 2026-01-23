@@ -59,6 +59,8 @@ Follow this process when adding a new game or feature to the **Unlimited Games**
 2.  **Check Console**: Ensure no JavaScript errors.
 3.  **Responsiveness**: Resize browser to check mobile view.
 4.  **Integration**: Verify the game is listed and accessible from the Main Hub (`index.html`).
+5. Push code only when user approves.
+6. Raise PR dont merge the branch untill user approves.
 
 ## 5. Finalization
 1.  **Commit**: Commit changes with clear messages.

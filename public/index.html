@@ -169,21 +169,20 @@
     <!-- ==================== LOBBY PAGE ==================== -->
     <div id="lobby-page" class="min-h-screen p-4 hidden">
         <div class="max-w-4xl mx-auto">
-            <!-- Room Header -->
             <div class="flex flex-col md:flex-row justify-between items-center gap-4 mb-8">
                 <div>
                     <h1 class="text-3xl font-bold">Game Lobby</h1>
                     <div class="flex items-center gap-2 mt-2">
-                        <span class="text-gray-400">Room Code:</span>
+                        <span class="text-theme-secondary">Room Code:</span>
                         <span id="room-code-display" class="text-2xl font-mono font-bold text-neon-cyan"></span>
-                        <button id="copy-code-btn" class="p-2 hover:bg-dark-700 rounded-lg transition-all"
+                        <button id="copy-code-btn" class="p-2 theme-btn-secondary rounded-lg transition-all"
                             title="Copy code">
                             📋
                         </button>
                     </div>
                 </div>
                 <button id="leave-lobby-btn"
-                    class="px-4 py-2 bg-red-500/20 text-red-400 rounded-lg hover:bg-red-500/30 transition-all">
+                    class="px-4 py-2 theme-btn-secondary text-red-400 hover:text-red-500 rounded-lg hover:border-red-500/30 transition-all">
                     Leave Room
                 </button>
             </div>
@@ -191,7 +190,8 @@
             <div class="grid md:grid-cols-2 gap-6">
                 <!-- Players List -->
                 <div class="glass-card p-6 rounded-xl">
-                    <h2 class="text-xl font-semibold mb-4">Players <span id="player-count" class="text-gray-400"></span>
+                    <h2 class="text-xl font-semibold mb-4">Players <span id="player-count"
+                            class="text-theme-secondary"></span>
                     </h2>
                     <div id="lobby-players" class="space-y-2">
                         <!-- Players will be added here -->
@@ -204,7 +204,7 @@
                     <div id="settings-panel" class="space-y-4">
                         <!-- Rounds -->
                         <div>
-                            <label class="block text-sm text-gray-400 mb-2">Rounds</label>
+                            <label class="block text-sm text-theme-secondary mb-2">Rounds</label>
                             <div class="flex gap-2" id="rounds-options">
                                 <button data-value="2" class="setting-btn">2</button>
                                 <button data-value="3" class="setting-btn active">3</button>
@@ -215,7 +215,7 @@
 
                         <!-- Draw Time -->
                         <div>
-                            <label class="block text-sm text-gray-400 mb-2">Draw Time</label>
+                            <label class="block text-sm text-theme-secondary mb-2">Draw Time</label>
                             <div class="flex gap-2" id="drawtime-options">
                                 <button data-value="30" class="setting-btn">30s</button>
                                 <button data-value="60" class="setting-btn">60s</button>
@@ -226,7 +226,7 @@
 
                         <!-- Hints -->
                         <div>
-                            <label class="block text-sm text-gray-400 mb-2">Hints</label>
+                            <label class="block text-sm text-theme-secondary mb-2">Hints</label>
                             <div class="flex gap-2" id="hints-options">
                                 <button data-value="true" class="setting-btn active">On</button>
                                 <button data-value="false" class="setting-btn">Off</button>
@@ -235,7 +235,7 @@
 
                         <!-- Word Difficulty -->
                         <div>
-                            <label class="block text-sm text-gray-400 mb-2">Difficulty</label>
+                            <label class="block text-sm text-theme-secondary mb-2">Difficulty</label>
                             <div class="flex gap-2" id="difficulty-options">
                                 <button data-value="easy" class="setting-btn">Easy</button>
                                 <button data-value="mixed" class="setting-btn active">Mixed</button>
@@ -249,7 +249,8 @@
                         class="w-full mt-6 py-4 bg-gradient-to-r from-neon-green to-neon-cyan rounded-xl font-bold text-lg hover:shadow-lg hover:shadow-neon-green/30 transition-all hidden">
                         🎮 Start Game
                     </button>
-                    <p id="waiting-host-text" class="text-center text-gray-400 mt-6">Waiting for host to start...</p>
+                    <p id="waiting-host-text" class="text-center text-theme-secondary mt-6">Waiting for host to start...
+                    </p>
                 </div>
             </div>
         </div>
@@ -261,7 +262,7 @@
             <!-- Game Header -->
             <div class="flex justify-between items-center mb-2 px-2">
                 <div class="flex items-center gap-4">
-                    <span class="text-gray-400">Round <span id="current-round">1</span>/<span
+                    <span class="text-theme-secondary">Round <span id="current-round">1</span>/<span
                             id="total-rounds">3</span></span>
                     <div id="word-display" class="text-xl md:text-2xl font-mono tracking-widest"></div>
                 </div>
